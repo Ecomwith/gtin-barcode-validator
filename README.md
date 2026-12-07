@@ -8,16 +8,11 @@ Use it to catch typos in product feeds, catalog imports and spreadsheets before 
 
 ## Install
 
-The package is not on the npm registry yet. Build it from source:
-
 ```bash
-git clone https://github.com/Ecomwith/gtin-barcode-validator.git
-cd gtin-barcode-validator
-npm install   # also builds dist/
-npm link      # optional: puts the gtin-validate command on your PATH
+npm install gtin-barcode-validator
 ```
 
-Or copy `src/index.ts` into your project; it is one file with no imports.
+For the command-line tool without installing: `npx gtin-barcode-validator 036000291452`, or install it globally with `npm install -g gtin-barcode-validator` to get the `gtin-validate` command.
 
 Requires Node.js 18 or later. The package has no runtime dependencies.
 

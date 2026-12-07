@@ -12,7 +12,7 @@
     }
   },
   "bin": {
-    "gtin-validate": "./dist/cli.js"
+    "gtin-validate": "dist/cli.js"
   },
   "files": ["dist", "README.md", "LICENSE"],
   "scripts": {
