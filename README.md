@@ -8,9 +8,16 @@ Use it to catch typos in product feeds, catalog imports and spreadsheets before 
 
 ## Install
 
+The package is not on the npm registry yet. Build it from source:
+
 ```bash
-npm install github:Ecomwith/gtin-barcode-validator
+git clone https://github.com/Ecomwith/gtin-barcode-validator.git
+cd gtin-barcode-validator
+npm install   # also builds dist/
+npm link      # optional: puts the gtin-validate command on your PATH
 ```
+
+Or copy `src/index.ts` into your project; it is one file with no imports.
 
 Requires Node.js 18 or later. The package has no runtime dependencies.
 
@@ -44,14 +51,14 @@ upcToEan13('036000291452');        // '0036000291452'
 ## CLI
 
 ```bash
-npx gtin-validate 036000291452 4006381333931
+gtin-validate 036000291452 4006381333931
 # 036000291452   VALID    GTIN-12  ok
 # 4006381333931  VALID    GTIN-13  ok
 
-npx gtin-validate --complete 03600029145
+gtin-validate --complete 03600029145
 # 036000291452
 
-cat gtins.txt | npx gtin-validate   # one code per line; exit code 1 if any is invalid
+cat gtins.txt | gtin-validate   # one code per line; exit code 1 if any is invalid
 ```
 
 ## How the check digit works
