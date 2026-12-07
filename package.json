@@ -1,0 +1,42 @@
+{
+  "name": "gtin-barcode-validator",
+  "version": "1.0.0",
+  "description": "Zero-dependency GS1 mod-10 check-digit validator and calculator for GTIN-8, UPC-A (GTIN-12), EAN-13, ITF-14 (GTIN-14) and SSCC-18, with a CLI.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "gtin-validate": "./dist/cli.js"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"test/**/*.test.mjs\"",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": ["gtin", "upc", "ean", "ean-13", "itf-14", "sscc", "gs1", "check-digit", "barcode", "shopify", "product-feed"],
+  "homepage": "https://ecomwith.com/tools/gtin/check-digit",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ecomwith/gtin-barcode-validator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ecomwith/gtin-barcode-validator/issues"
+  },
+  "author": "Ecomwith (https://ecomwith.com)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
